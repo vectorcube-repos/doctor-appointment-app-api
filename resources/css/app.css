@@ -1,0 +1,178 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer components {
+    .fi-body.fi-panel-admin {
+        background:
+            radial-gradient(circle at top left, rgba(74, 158, 199, 0.14), transparent 28%),
+            radial-gradient(circle at top right, rgba(125, 211, 252, 0.18), transparent 24%),
+            linear-gradient(180deg, #f6fbfe 0%, #eef6fb 100%);
+    }
+
+    .admin-quick-menu {
+        @apply ml-3 hidden items-center gap-2 xl:flex;
+    }
+
+    .admin-quick-menu-link {
+        @apply inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3.5 py-2 text-sm font-medium text-slate-600 transition;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .admin-quick-menu-link:hover {
+        @apply border-sky-200 bg-sky-50 text-sky-700;
+    }
+
+    .admin-quick-menu-link.is-active {
+        @apply border-sky-200 bg-sky-100 text-sky-800;
+    }
+
+    .admin-quick-menu-icon {
+        @apply h-4 w-4;
+    }
+
+    .dashboard-stats-widget,
+    .dashboard-table-widget {
+        @apply rounded-3xl border border-slate-200/80 bg-white shadow-[0_18px_45px_rgba(15,23,42,0.08)];
+    }
+
+    .dashboard-stats-widget {
+        @apply overflow-hidden p-6;
+        background:
+            radial-gradient(circle at top right, rgba(74, 158, 199, 0.12), transparent 24%),
+            linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+
+    .dashboard-stats-widget .fi-section {
+        @apply bg-transparent shadow-none ring-0;
+    }
+
+    .dashboard-stats-widget .fi-section-header {
+        @apply mb-5 border-b border-slate-200/80 pb-4;
+    }
+
+    .dashboard-stats-widget .fi-section-header-heading {
+        @apply text-2xl font-semibold tracking-tight text-slate-900;
+    }
+
+    .dashboard-stats-widget .fi-section-header-description {
+        @apply mt-1 text-sm text-slate-500;
+    }
+
+    .dashboard-stats-widget .fi-section-content-ctn {
+        @apply gap-4;
+    }
+
+    .dashboard-stat-card {
+        @apply relative overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-[0_12px_30px_rgba(15,23,42,0.06)] transition-transform duration-200;
+    }
+
+    .dashboard-stat-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .dashboard-stat-card::before {
+        content: '';
+        @apply absolute inset-x-0 top-0 h-1;
+    }
+
+    .dashboard-stat-card-primary::before {
+        background: linear-gradient(90deg, #4a9ec7 0%, #7bc7eb 100%);
+    }
+
+    .dashboard-stat-card-success::before {
+        background: linear-gradient(90deg, #16a34a 0%, #4ade80 100%);
+    }
+
+    .dashboard-stat-card-info::before {
+        background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+    }
+
+    .dashboard-stat-card-warning::before {
+        background: linear-gradient(90deg, #ea580c 0%, #fb923c 100%);
+    }
+
+    .dashboard-stat-card .fi-wi-stats-overview-stat-content {
+        @apply gap-3;
+    }
+
+    .dashboard-stat-card .fi-wi-stats-overview-stat-label-ctn {
+        @apply items-center gap-2;
+    }
+
+    .dashboard-stat-card .fi-wi-stats-overview-stat-label {
+        @apply text-sm font-medium uppercase tracking-[0.14em] text-slate-500;
+    }
+
+    .dashboard-stat-card .fi-wi-stats-overview-stat-value {
+        @apply text-4xl font-semibold tracking-tight text-slate-950;
+    }
+
+    .dashboard-stat-card .fi-wi-stats-overview-stat-description {
+        @apply text-sm font-medium text-slate-600;
+    }
+
+    .dashboard-table-widget {
+        @apply overflow-hidden p-0;
+    }
+
+    .dashboard-table-widget .fi-ta {
+        @apply rounded-none border-0 bg-transparent shadow-none ring-0;
+    }
+
+    .dashboard-table-widget .fi-ta-header {
+        @apply border-b border-slate-200/80 bg-gradient-to-r from-slate-50 to-white px-6 py-5;
+    }
+
+    .dashboard-table-widget .fi-ta-header-heading {
+        @apply text-2xl font-semibold tracking-tight text-slate-900;
+    }
+
+    .dashboard-table-widget .fi-ta-header-description {
+        @apply mt-1 text-sm text-slate-500;
+    }
+
+    .dashboard-table-widget .fi-ta-header-toolbar {
+        @apply border-t border-slate-200/70 bg-white px-6;
+    }
+
+    .dashboard-table-widget .fi-ta-content {
+        @apply bg-white;
+    }
+
+    .dashboard-table-widget .fi-ta-table thead tr {
+        @apply bg-slate-50/90;
+    }
+
+    .dashboard-table-widget .fi-ta-header-cell {
+        @apply border-b border-slate-200/80 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500;
+    }
+
+    .dashboard-table-widget .fi-ta-row {
+        @apply transition-colors duration-150;
+    }
+
+    .dashboard-table-widget .fi-ta-row:hover {
+        @apply bg-sky-50/50;
+    }
+
+    .dashboard-table-widget .fi-ta-cell {
+        @apply py-4;
+    }
+
+    .dashboard-table-widget .fi-badge {
+        @apply rounded-full px-3 py-1 text-xs font-semibold;
+    }
+
+    .dashboard-table-widget .fi-pagination {
+        @apply border-t border-slate-200/80 bg-slate-50/60 px-6 py-4;
+    }
+}
