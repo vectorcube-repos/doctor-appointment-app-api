@@ -1,59 +1,59 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Doctor Appointment API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Backend API and admin tooling for a **doctor appointment mobile app**. Patients authenticate with **phone + password**, browse doctors and specialities, fetch available booking slots by date, and manage their appointments. Content for the home screen (banner, featured doctors, specialities) is exposed over JSON and maintained through a Filament admin panel.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## What this project does
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Patient-facing REST API** under `/api` for registration, login, profile, discovering doctors, slot availability, and booking appointments.
+- **Laravel Sanctum** token auth: send `Authorization: Bearer {token}` on protected routes.
+- **Filament 4 admin** at `/admin` for doctors, schedules, appointments, reviews, banners, specialities, and dashboards.
+- **Spatie Laravel Media Library** for doctor profile photos (`photo` collection; banner uses its own banner model/table).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Typical mobile flow:
 
-## Learning Laravel
+1. `GET /api/home` — banner, doctors, specialities (no auth).
+2. `POST /api/register` or `POST /api/login` — receive Sanctum token.
+3. `GET /api/doctors` — list active doctors with speciality, photo, experience, reviews summary.
+4. `GET /api/doctors/{id}/slots?date=YYYY-MM-DD` — doctor detail + discrete slots with `available` flags.
+5. `POST /api/appointments` — book a slot aligned with that doctor’s schedule and slot duration; appointments start as `pending`.
+6. `GET /api/appointments` — list or filter current user’s appointments (`status`, `from_date`, `to_date` query params supported).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Appointment booking validates schedule bounds, slot length, boundary alignment with `slot_duration`, and overlap with existing non-cancelled appointments.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## Tech stack
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+| Layer     | Choice                                                 |
+| --------- | ------------------------------------------------------ |
+| Framework | Laravel 12                                             |
+| API auth  | Laravel Sanctum                                        |
+| Admin     | Filament 4 (+ Spatie Media Library plugin for uploads) |
+| PHP       | ^8.2                                                   |
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Requirements
 
-## Contributing
+- PHP 8.2+
+- Composer
+- SQLite, MySQL, or another Laravel-supported database
+- Node.js / npm if you compile frontend assets (Vite)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+---
 
-## Code of Conduct
+## Local setup
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+cp .env.example .env
+php artisan key:generate
+composer install
 
-## Security Vulnerabilities
+# SQLite (example): touch database/database.sqlite then set DB_DATABASE in .env
+php artisan migrate
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Optional: demo users, doctors, schedules, appointments, reviews
+php artisan db:seed
+```
